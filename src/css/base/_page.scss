@@ -1,0 +1,89 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/breakpoints" as breakpoint;
+
+html:has(.clef-page) {
+  scrollbar-gutter: stable;
+}
+
+.clef-page {
+  --clef-top-space: calc(#{$gap-small} + env(safe-area-inset-top, 0px));
+  --clef-paper: #f7f6f2;
+  --clef-card: #fefdf9;
+  --clef-ink: #292f2b;
+  --clef-muted: #6d746d;
+  --clef-rule: #dedfd6;
+  --clef-accent: #42634b;
+  --clef-tint: #e8eee4;
+  --clef-wrong: #a34331;
+  --clef-wrong-tint: #f8e9e3;
+  --clef-history-color: #909090;
+  height: auto;
+  min-height: 100svh;
+  background: var(--clef-paper);
+  color: var(--clef-ink);
+
+  @include breakpoint.respond-to("landscape") {
+    --clef-top-space: calc(#{$gap-medium} + env(safe-area-inset-top, 0px));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+
+  html[data-theme="dark"] & {
+    --clef-paper: #171d19;
+    --clef-card: #202821;
+    --clef-ink: #eceee4;
+    --clef-muted: #a7b2a6;
+    --clef-rule: #3b463b;
+    --clef-accent: #b0c7a1;
+    --clef-tint: #303f30;
+    --clef-wrong: #f0ad96;
+    --clef-wrong-tint: #49322c;
+    --clef-history-color: #858585;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button,
+  select,
+  summary,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select,
+  .clef-deck-toggle {
+    touch-action: manipulation;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  button {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--clef-accent);
+    outline-offset: 4px;
+  }
+}

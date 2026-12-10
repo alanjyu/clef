@@ -1,0 +1,86 @@
+@use "../abstracts/variables" as *;
+
+:root,
+html[data-theme="light"] {
+  --background-color: #fff;
+  --text-color: #1c1c1c;
+  --border-color: #838383;
+  --border-color-alpha: #83838398;
+  --shade-color: #fff;
+  --shade-color-alpha: #ffffff99;
+  --highlight-color: #ffd382;
+  --highlight-color-alpha: #efd096c7;
+  --highlight-text-color: var(--text-color);
+  --highlight-start: color-mix(in srgb, var(--highlight-color) 74%, #{$silk});
+  --highlight-end: color-mix(in srgb, var(--highlight-color) 34%, #{$silk});
+  --highlight-gradient:
+    linear-gradient(
+      165deg,
+      var(--highlight-start),
+      var(--highlight-end)
+    );
+  --glass-highlight: var(--highlight-gradient);
+  --pulse-shadow: #0000001f;
+  --glass-background:
+    linear-gradient(to bottom, color-mix(in srgb, #fff 28%, transparent) 0%, transparent 42%),
+    linear-gradient(165deg, #54545420, #bebebe20);
+  --glass-shadow:
+    0 10px 30px -20px color-mix(in srgb, #000 60%, transparent),
+    0 2px 8px -2px color-mix(in srgb, #ffffff 30%, transparent),
+    0 20px 40px -30px color-mix(in srgb, var(--highlight-color) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 10%, transparent);
+  --rect-glass-shadow:
+    0 12px 28px -18px color-mix(in srgb, var(--highlight-color) 72%, transparent),
+    0 4px 12px -6px color-mix(in srgb, #000 38%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 34%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 14%, transparent);
+  --filter: invert(0);
+}
+
+html[data-theme="dark"] {
+  --background-color: #000;
+  --text-color: #fff;
+  --border-color: #9f9f9f;
+  --border-color-alpha: #9f9f9f98;
+  --shade-color: #474747;
+  --shade-color-alpha: #2c2c2c92;
+  --highlight-color: #2c78a7;
+  --highlight-color-alpha: #2c78a7c7;
+  --highlight-start: color-mix(in srgb, var(--highlight-color) 94%, #{$black});
+  --highlight-end: color-mix(in srgb, var(--highlight-color) 72%, #{$black});
+  --pulse-shadow: #ffffff29;
+  --glass-background:
+    linear-gradient(to bottom, color-mix(in srgb, #c4c4c4 28%, transparent) 0%, transparent 42%),
+    linear-gradient(165deg, #2f2f2f20, #9c9c9c20);
+  --glass-shadow:
+    0 10px 30px -20px color-mix(in srgb, #000 60%, transparent),
+    0 2px 8px -2px color-mix(in srgb, #fff 5%, transparent),
+    0 20px 40px -30px color-mix(in srgb, var(--highlight-color) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 10%, transparent);
+  --rect-glass-shadow:
+    0 12px 28px -18px color-mix(in srgb, var(--highlight-color) 72%, transparent),
+    0 4px 12px -6px color-mix(in srgb, #000 38%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 34%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 14%, transparent);
+  --filter: invert(1);
+}
+
+[data-theme-dim] {
+  filter: none;
+  transition: filter $animation-time ease;
+}
+
+html[data-theme="dark"] [data-theme-dim] {
+  filter: brightness(0.68) contrast(1.02);
+}
+
+html,
+body {
+  transition:
+    background $animation-time ease,
+    color $animation-time ease;
+  background: var(--background-color);
+  color: var(--text-color);
+}

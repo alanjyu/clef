@@ -1,0 +1,130 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/breakpoints" as breakpoint;
+@use "../abstracts/layout" as struc;
+
+.clef {
+  @include struc.container;
+  margin: 0 auto;
+  padding-top: var(--clef-top-space);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.clef-skip {
+  position: absolute;
+  top: -80px;
+  left: $gap-small;
+  z-index: 20;
+  padding: $gap-small;
+  background: var(--clef-card);
+
+  &:focus {
+    top: 12px;
+  }
+}
+
+.clef-workspace {
+  width: 100%;
+}
+
+.clef-trainer {
+  --clef-practice-padding: #{$gap-tiny};
+  --clef-feedback-height: 40px;
+  color: var(--clef-ink);
+  min-height: calc(100svh - var(--clef-top-space) - env(safe-area-inset-bottom, 0px));
+  padding: var(--clef-practice-padding) 0;
+  min-width: 0;
+
+  @include breakpoint.respond-to("landscape") {
+    --clef-practice-padding: #{$gap-medium};
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    --clef-practice-padding: #{$gap-tiny};
+    --clef-feedback-height: 32px;
+  }
+
+  [data-exercise] {
+    flex: 1;
+  }
+}
+
+.clef-instrument {
+  --piano-side-space: max(#{$gap-small}, calc((100% - 960px) / 2));
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: calc(100svh - var(--clef-top-space) - var(--clef-practice-padding) - var(--clef-practice-padding) - var(--clef-feedback-height) - env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  border: 1px solid var(--clef-rule);
+  border-radius: $border-radius;
+  background: transparent;
+  box-shadow: var(--glass-shadow);
+
+  @include breakpoint.respond-to("landscape") {
+    --piano-side-space: max(#{$gap-medium}, calc((100% - 960px) / 2));
+    border-radius: $border-radius-large;
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    --piano-side-space: #{$gap-tiny};
+  }
+
+  &--panel-open {
+    grid-template-rows: var(--clef-sheet-height) auto;
+
+    .clef-piano {
+      justify-content: flex-start;
+      padding-top: var(--clef-toolbar-offset);
+    }
+  }
+
+}
+
+.clef-feedback {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: $gap-small;
+  width: 100%;
+  max-width: 1000px;
+  align-self: center;
+  min-height: var(--clef-feedback-height);
+  font-size: $description-font-size;
+  color: var(--clef-muted);
+
+  &[data-state="correct"] {
+    color: var(--clef-accent);
+  }
+
+  &[data-state="wrong"] {
+    color: var(--clef-wrong);
+  }
+}
+
+.clef-noscript {
+  padding: $gap-medium;
+  text-align: center;
+  color: var(--clef-ink);
+}
+
+.clef-install {
+  padding: 12px 4px 20px;
+  color: var(--clef-muted);
+  font-size: 13px;
+  line-height: 1.6;
+
+  summary { cursor: pointer; }
+  p { margin-top: 8px; }
+  button {
+    margin-top: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--clef-rule);
+    border-radius: 6px;
+    background: var(--clef-card);
+    color: var(--clef-ink);
+    cursor: pointer;
+  }
+}

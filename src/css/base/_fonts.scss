@@ -1,0 +1,79 @@
+// Basier is served centrally. The font host must allow anonymous CORS requests.
+@font-face {
+  font-family: "basier square";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierSquare-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier square";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierSquare-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier square";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierSquare-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier square";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierSquare-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier square";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierSquare-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier circle";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierCircle-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier circle";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierCircle-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "basier circle";
+  src: url("https://pub.alanjyu.com/fonts/basier/BasierCircle-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+}
+
+body {
+  font-family: "basier square", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "basier circle", sans-serif;
+  }
+}

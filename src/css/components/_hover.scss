@@ -1,0 +1,140 @@
+@use "../abstracts/variables" as *;
+@use "../base/animations";
+
+.hover-pulse {
+  &:hover, &:focus {
+    animation: pulse 0.4s;
+    box-shadow: 0 0 0 36px transparent;
+  }
+}
+
+.hover-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  
+  --hover-x: 50%;
+  --hover-y: 50%;
+
+  &::after {
+    content: ' ';
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    clip-path: circle(0 at var(--hover-x) var(--hover-y));
+    transition: clip-path $animation-time linear;
+    background: var(--glass-highlight);
+    z-index: -1;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    color: var(--highlight-text-color);
+
+    &::after {
+      clip-path: circle(150% at var(--hover-x) var(--hover-y));
+    }
+  }
+}
+
+.hover-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  transition: $animation-time ease;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-color);
+
+  --hover-x: 50%;
+  --hover-y: 50%;
+
+  &::before {
+    content: ' ';
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    clip-path: circle(0 at var(--hover-x) var(--hover-y));
+    transition: clip-path $animation-time linear;
+    background: var(--glass-highlight);
+    z-index: -1;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    clip-path: circle(150% at var(--hover-x) var(--hover-y));
+  }
+
+  .hover-link__icon {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    opacity: 0.45;
+    transition: transform $animation-time ease, filter $animation-time ease;
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--highlight-text-color);
+
+    .hover-link__icon {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+  }
+}
+
+html[data-theme="dark"] .hover-link .hover-link__icon {
+  filter: brightness(0) invert(1);
+}
+
+.hover-border {
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color $animation-time ease;
+
+  &:hover,
+  &:focus-visible {
+    outline-color: var(--border-color);
+  }
+}
+
+.hover-enlarge {
+  transition: transform $animation-time ease;
+  transform: scale(1);
+
+  &:hover {
+    transform: scale(1.25);
+  }
+}
+
+.hover-glow {
+  &::before {
+    content: ' ';
+    position: absolute;
+    mix-blend-mode: overlay;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at var(--hover-x, 30%) var(--hover-y, 30%),
+      var(--shade-color-alpha) 0%,
+      transparent 20%
+    );
+    opacity: 0;
+    transition: opacity $animation-time ease;
+  }
+
+  &:hover::before {
+    opacity: .6;
+  }
+}

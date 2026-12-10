@@ -1,0 +1,36 @@
+@use "../abstracts/layout" as geometry;
+@use "../abstracts/breakpoints" as breakpoint;
+
+// Keep page content and navigation clear of device safe areas.
+.site-page {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+
+  > .nav {
+    left: calc((100% + env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / 2);
+
+    &:not(.nav--is-dynamic) {
+      top: calc(24px + env(safe-area-inset-top, 0px));
+
+      @include breakpoint.respond-to("landscape") {
+        top: calc(120px + env(safe-area-inset-top, 0px));
+      }
+    }
+  }
+}
+
+.section {
+  @include geometry.section;
+}
+
+.container {
+  @include geometry.container;
+}
+
+.sticky {
+  @include geometry.sticky;
+}
+
+.fullframe {
+  @include geometry.fullframe;
+}

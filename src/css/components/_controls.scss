@@ -1,0 +1,318 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/breakpoints" as breakpoint;
+
+@use "buttons";
+
+.clef-deck {
+  width: 100%;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: $gap-tiny;
+  margin-bottom: $gap-tiny;
+  padding: $gap-tiny;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c3a47f66 transparent;
+  color: var(--piano-wood-label);
+
+  .clef-key-button {
+    gap: 3px;
+    font-size: 18px;
+
+    span { font-size: 10px; }
+
+    &[aria-pressed="true"] { border-color: var(--highlight-color); }
+  }
+
+  @include breakpoint.respond-to("landscape") {
+    margin-bottom: $gap-small;
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    margin-bottom: $gap-tiny;
+  }
+
+  :focus-visible,
+  .clef-deck-toggle:has(input:focus-visible) {
+    outline: 2px solid var(--piano-wood-focus);
+    outline-offset: 2px;
+  }
+
+  button,
+  .clef-deck-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    cursor: pointer;
+    flex: 0 0 44px;
+    width: 44px;
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .clef-mode-button.is-changing {
+    animation: clef-control-activate $animation-time ease;
+  }
+
+  .clef-deck-button {
+    margin-left: auto;
+  }
+}
+
+.clef-deck-toggle {
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.clef-settings-bar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(8px, 2.5vw, 16px);
+  padding-bottom: 16px;
+}
+
+.clef-menu-actions {
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: inherit;
+  margin-left: auto;
+}
+
+.clef-settings-bar :is(button, .clef-back-button) {
+  @include buttons.control-button;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.clef-settings-bar :is(button, .clef-back-button) {
+  @include buttons.piano-button;
+  flex: 0 0 44px;
+  width: 44px;
+  border-radius: 50%;
+  padding: 0;
+  line-height: 1;
+  mix-blend-mode: normal;
+  background-blend-mode: normal;
+
+  &[data-open-settings] {
+    width: 44px;
+    padding: 0;
+    font-size: 28.8px;
+  }
+
+  &::before { content: none; display: none; }
+
+  &::after {
+    z-index: 0;
+    mix-blend-mode: normal;
+    background-blend-mode: normal;
+    clip-path: circle(0 at var(--hover-x) var(--hover-y));
+    pointer-events: none;
+  }
+
+  > svg,
+  > img,
+  > span {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed="true"],
+  &[aria-expanded="true"],
+  &.clef-hear-button.is-playing {
+    color: var(--highlight-text-color);
+
+    &::after {
+      clip-path: circle(150% at var(--hover-x) var(--hover-y));
+    }
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+}
+
+.clef-settings {
+  transform-origin: top center;
+  padding-bottom: $gap-medium;
+}
+
+.clef-settings .clef-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  align-items: stretch;
+  overflow: visible;
+  gap: $gap-medium;
+  padding: 4px;
+  margin-bottom: 4px;
+
+}
+
+.clef-setting {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 4px 0 8px;
+  border: 0;
+  color: var(--piano-wood-label);
+
+  legend {
+    padding: 0;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.clef-setting-options {
+  @include buttons.piano-button(false);
+  --option-count: 2;
+  --option-index: 0;
+  flex-direction: row;
+  gap: 0;
+  margin-top: $gap-tiny;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--piano-button-border);
+  border-radius: $border-radius-huge;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% / var(--option-count));
+    border-radius: inherit;
+    background:
+      var(--piano-button-highlight-sheen),
+      var(--glass-highlight);
+    transform: translateX(calc(var(--option-index) * 100%));
+    transition: transform $animation-time ease;
+    pointer-events: none;
+  }
+}
+
+.clef-settings .clef-setting-options button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 0 $gap-small;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+    color: var(--piano-button-label);
+    text-align: center;
+    transition: color $animation-time ease;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-pressed="true"] {
+      color: var(--highlight-text-color);
+    }
+
+    &:focus-visible { outline-offset: -3px; }
+}
+
+.clef-piano .clef-install {
+  color: var(--piano-wood-label);
+  padding: 8px 4px $gap-medium;
+  line-height: 1.4;
+
+  p { margin-top: 4px; }
+
+  [data-install-app] {
+    @include buttons.control-button;
+    padding: 0 18px;
+  }
+}
+
+.clef-install-heading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h3 { font-size: 14px; }
+}
+
+.clef-settings-bar :is(button, .clef-back-button):focus-visible,
+.clef-install button:focus-visible {
+  outline: 2px solid var(--piano-wood-focus);
+  outline-offset: 2px;
+}
+
+.clef-piano [hidden],
+.clef-feedback[hidden] {
+  display: none !important;
+}
+
+@keyframes clef-control-activate {
+  from,
+  to {
+    border-color: var(--highlight-color);
+    background: var(--glass-highlight);
+    box-shadow: $box-shadow, $box-shadow-inset;
+    color: var(--highlight-text-color);
+  }
+}
+
+.clef-mode-button {
+  svg {
+    width: 28px;
+    height: 30px;
+    stroke: none;
+  }
+}
+
+.clef-control-hint {
+  position: fixed;
+  z-index: 20;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: $gap-tiny $gap-small;
+  border: 1px solid #d8c6a5;
+  border-radius: $border-radius;
+  background: #f3ead8;
+  color: #34271a;
+  box-shadow: 0 4px 12px -6px #24170e66;
+  font-size: $description-font-size;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

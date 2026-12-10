@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Clef</title><meta name=author content="Alan J. Yu"><meta name=description content="Practice music note recognition with treble and bass clefs, sharps, flats, and sound."><meta property=og:title content="Alan Yu - Clef"><meta property=og:description content="Practice reading notes in treble and bass clefs."><meta property=og:url content=https://clef.alanjyu.com/><link rel=canonical href=https://clef.alanjyu.com/><link rel=icon href=/favicon.b7d46bf2.ico><link rel=manifest href=/app.webmanifest><link rel=apple-touch-icon href=/icon-180.957ff02e.png><meta name=theme-color content=#2c2923><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Clef><script>(()=>{try{let t=localStorage.getItem("theme"),e=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",t||(e?"dark":"light"))}catch{document.documentElement.setAttribute("data-theme","light")}})();</script><link rel=preconnect href=https://pub.alanjyu.com crossorigin><link rel=stylesheet href=/clef.fb9114ff.css><body class=clef-page>
+  <div class=clef-background aria-hidden=true></div>
+  <a class=clef-skip href=#practice>Skip to practice</a>
+
+  <main class=clef data-clef-trainer>
+    <div class=clef-workspace>
+      <section class=clef-trainer id=practice aria-label="Music note practice" tabindex=-1>
+        <div data-exercise>
+          <div class=clef-instrument>
+            <div class="clef-staff clef-staff--dual">
+              <span class=clef-key-status data-key-status role=status aria-live=polite></span>
+              <div class=clef-staff__viewport data-staff-viewport>
+                <svg data-staff viewBox="0 -40 560 480" preserveAspectRatio=xMinYMid role=img aria-label="Treble staff above bass staff"><defs><clipPath id=clef-score-clip clipPathUnits=userSpaceOnUse><rect data-score-clip x=180 y=-80 width=380 height=640 /></clipPath></defs><g class=clef-staff__lines data-staff-lines aria-hidden=true><g data-staff-row=treble><path d="M50 80H510 M50 104H510 M50 128H510 M50 152H510 M50 176H510 M50 80V176 M510 80V176"/></g><g data-staff-row=bass transform="translate(0 144)"><path d="M50 80H510 M50 104H510 M50 128H510 M50 152H510 M50 176H510 M50 80V176 M510 80V176"/></g></g><g clip-path=url(#clef-score-clip)><g class=clef-staff__track data-score-track><g data-history-notes aria-hidden=true /><g class=clef-staff__ghost data-ghost-note aria-hidden=true /><g class=clef-staff__preview data-next-note aria-hidden=true /><g data-note aria-hidden=true /></g></g><g data-clef-symbol aria-hidden=true /></svg>
+                <div class=clef-staff__scroll data-score-scroll tabindex=0 role=region aria-label="Score history: scroll to review earlier notes" hidden>
+                  <div class=clef-staff__scroll-space data-score-space aria-hidden=true></div>
+                </div>
+              </div>
+              <div class=clef-challenge-result data-challenge-result role=region aria-labelledby="challenge-title challenge-time" hidden>
+                <h2 id=challenge-title data-challenge-title>10 notes completed</h2>
+                <p class=clef-challenge-result__time id=challenge-time data-challenge-time>0:00.00</p>
+                <div class=clef-challenge-result__actions>
+                  <button type=button data-challenge-again>Again</button>
+                  <button type=button data-challenge-practice>Practice</button>
+                </div>
+              </div>
+            </div>
+
+            <div class=clef-piano>
+              <div class=clef-settings-bar role=group aria-label="Practice actions">
+                <a class="clef-back-button hover-fill" href=https://alanjyu.com/music/ data-go-back aria-label="Go back"><svg viewBox="0 0 24 24" aria-hidden=true><use href=/chevron-left.12eaebe6.svg#glyph width=24 height=24 /></svg></a>
+                <button class="clef-hear-button hover-fill" type=button data-hear aria-label="Hear the current note">
+                  <svg viewBox="0 0 24 24" aria-hidden=true><use href=/play.ea36f943.svg#glyph width=24 height=24 /></svg>
+                </button>
+                <input type=checkbox data-challenge aria-label="10-note timed challenge" hidden>
+                <button class=hover-fill type=button data-toggle-challenge aria-label="10-note timed challenge" aria-pressed=false><svg viewBox="0 0 24 24" aria-hidden=true><use href=/challenge.0615e245.svg#glyph width=24 height=24 /></svg></button>
+                <div class=clef-menu-actions>
+                  <button class=hover-fill type=button data-toggle-install aria-label="Installation instructions" aria-expanded=false aria-controls=clef-install-help><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg></button>
+                  <button class=hover-fill type=button data-open-statistics aria-label=Statistics aria-expanded=false aria-controls=clef-statistics><svg viewBox="0 0 24 24" aria-hidden=true><use href=/statistics.4421deb2.svg#glyph width=24 height=24 /></svg></button>
+                  <button class=hover-fill type=button data-open-settings aria-label=Settings aria-expanded=false aria-controls=clef-settings><span aria-hidden=true>⚙</span></button>
+                </div>
+              </div>
+              <div class=clef-panel-stage>
+              <div class=clef-menu-slot data-panel-slot>
+              <section class=clef-settings id=clef-settings aria-label=Settings hidden>
+              <div class=clef-deck role=group aria-label="Practice settings">
+                <input type=hidden data-clef-mode value=mixed>
+                <input type=hidden data-key-practice value=off>
+                <input type=checkbox data-sound checked hidden>
+                <input type=checkbox data-include-chords hidden>
+                <input type=checkbox data-show-history checked hidden>
+                <input type=checkbox data-show-ghosts hidden>
+                <fieldset class=clef-setting><legend>Theme</legend><div class=clef-setting-options>
+                  <button type=button data-setting=theme value=light aria-pressed=true>Day</button>
+                  <button type=button data-setting=theme value=dark aria-pressed=false>Night</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Clef</legend><div class=clef-setting-options>
+                  <button type=button data-setting=clef value=mixed aria-pressed=true>Both</button>
+                  <button type=button data-setting=clef value=treble aria-pressed=false>Treble</button>
+                  <button type=button data-setting=clef value=bass aria-pressed=false>Bass</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Key changes</legend><div class=clef-setting-options>
+                  <button type=button data-setting=keys value=off aria-pressed=true>Off</button>
+                  <button type=button data-setting=keys value=5 aria-pressed=false>5 notes</button>
+                  <button type=button data-setting=keys value=10 aria-pressed=false>10 notes</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Sound after answering</legend><div class=clef-setting-options>
+                  <button type=button data-setting=sound value=off aria-pressed=false>Off</button>
+                  <button type=button data-setting=sound value=on aria-pressed=true>On</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Include chords</legend><div class=clef-setting-options>
+                  <button type=button data-setting=chords value=off aria-pressed=true>Off</button>
+                  <button type=button data-setting=chords value=on aria-pressed=false>On</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Score display</legend><div class=clef-setting-options>
+                  <button type=button data-setting=history value=single aria-pressed=false>Current note</button>
+                  <button type=button data-setting=history value=scrolling aria-pressed=true>Scrolling</button>
+                </div></fieldset>
+                <fieldset class=clef-setting><legend>Ghost notes</legend><div class=clef-setting-options>
+                  <button type=button data-setting=ghosts value=off aria-pressed=true>Off</button>
+                  <button type=button data-setting=ghosts value=on aria-pressed=false>On</button>
+                </div></fieldset>
+              </div>
+              </section>
+                <section class=clef-progress id=clef-statistics data-statistics aria-label=Statistics hidden>
+                  <dl class=clef-stats>
+                    <div><dt data-completed-label>Notes completed<dd data-completed>0</div>
+                    <div><dt data-skipped-label>Notes skipped<dd data-skipped>0</div>
+                    <div><dt>Accuracy<dd data-accuracy>—</div>
+                    <div><dt>Current streak<dd><span data-streak>0</span><span class=clef-stats__unit data-streak-unit> notes</span></div>
+                    <div><dt>Personal best<dd><span data-best>0</span><span class=clef-stats__unit> in a row</span></div>
+                  </dl>
+                </section>
+              </div>
+              <div class=clef-answers role=group aria-label="Choose the piano key that matches the note">
+                <button type=button data-answer=C aria-label="Z: C or B sharp" aria-keyshortcuts=z><kbd aria-hidden=true>Z</kbd></button>
+                <button class=clef-answer--black type=button data-answer=C# aria-label="S: C sharp or D flat" aria-keyshortcuts=s><kbd aria-hidden=true>S</kbd></button>
+                <button type=button data-answer=D aria-label="X: note D" aria-keyshortcuts=x><kbd aria-hidden=true>X</kbd></button>
+                <button class=clef-answer--black type=button data-answer=D# aria-label="D: D sharp or E flat" aria-keyshortcuts=d><kbd aria-hidden=true>D</kbd></button>
+                <button type=button data-answer=E aria-label="C: E or F flat" aria-keyshortcuts=c><kbd aria-hidden=true>C</kbd></button>
+                <button type=button data-answer=F aria-label="V: F or E sharp" aria-keyshortcuts=v><kbd aria-hidden=true>V</kbd></button>
+                <button class=clef-answer--black type=button data-answer=F# aria-label="G: F sharp or G flat" aria-keyshortcuts=g><kbd aria-hidden=true>G</kbd></button>
+                <button type=button data-answer=G aria-label="B: note G" aria-keyshortcuts=b><kbd aria-hidden=true>B</kbd></button>
+                <button class=clef-answer--black type=button data-answer=G# aria-label="H: G sharp or A flat" aria-keyshortcuts=h><kbd aria-hidden=true>H</kbd></button>
+                <button type=button data-answer=A aria-label="N: note A" aria-keyshortcuts=n><kbd aria-hidden=true>N</kbd></button>
+                <button class=clef-answer--black type=button data-answer=A# aria-label="J: A sharp or B flat" aria-keyshortcuts=j><kbd aria-hidden=true>J</kbd></button>
+                <button type=button data-answer=B aria-label="M: B or C flat" aria-keyshortcuts=m><kbd aria-hidden=true>M</kbd></button>
+              </div>
+              </div>
+            </div>
+          </div>
+          <div class=clef-feedback data-feedback-row>
+            <p data-feedback role=status aria-live=polite></p>
+            <output class=clef-challenge-progress data-challenge-progress aria-label="Challenge progress" aria-live=off hidden>0 / 10</output>
+          </div>
+        </div>
+
+      </section>
+      <section class=clef-install id=clef-install-help data-install-help aria-labelledby=clef-install-title hidden>
+        <div class=clef-install-heading><h3 id=clef-install-title>Install Clef for offline practice</h3></div>
+        <p data-offline-status role=status>Preparing offline practice…</p>
+        <button type=button data-install-app hidden>Install Clef</button>
+        <p>iPhone / iPad: in Safari, tap Share → Add to Home Screen → Add. Keep Open as Web App enabled if shown.</p>
+        <p>Android: tap Install Clef, or use your browser menu → Install app / Add to Home screen.</p>
+        <p>Open Clef once online and wait for “Ready for offline practice” before going offline. Your browser may remove downloaded data if device storage runs low.</p>
+        <p>Piano recordings by Mats Helgesson, adapted by <a href=https://github.com/musictheory/piano.js>musictheory.net</a>. Licensed under <a href=https://creativecommons.org/licenses/by/4.0/>CC BY 4.0</a>.</p>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="clef-noscript">Please enable JavaScript to practice.</p></noscript>
+  <script type=module src=/clef.3f0a723c.js></script>
+
+

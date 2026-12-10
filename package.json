@@ -1,0 +1,56 @@
+{
+  "name": "clef",
+  "version": "26.12.1",
+  "private": true,
+  "type": "module",
+  "description": "Music note recognition practice at clef.alanjyu.com",
+  "source": "src/index.html",
+  "targets": {
+    "build": {
+      "source": [
+        "src/index.html"
+      ],
+      "context": "browser",
+      "distDir": "docs/",
+      "publicUrl": "/",
+      "sourceMap": false
+    },
+    "serve": {
+      "source": [
+        "src/index.html"
+      ],
+      "context": "browser"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "parcel serve --target build",
+    "build": "parcel build --target build && node src/js/build-offline.mjs",
+    "publish": "parcel build --target build --public-url https://clef.alanjyu.com --no-cache && node src/js/build-offline.mjs"
+  },
+  "license": "MIT",
+  "author": "Alan J. Yu",
+  "dependencies": {
+    "lmdb": "^2.8.2",
+    "parcel": "^2.16.4",
+    "parcel-transformer-webextension": "^0.0.5"
+  },
+  "devDependencies": {
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-sass": "^2.16.4",
+    "@parcel/transformer-webmanifest": "^2.16.4",
+    "sass": "^1.99.0",
+    "sharp": "^0.33.5",
+    "svgo": "^3.3.2"
+  },
+  "optionalDependencies": {
+    "@parcel/watcher": "^2.5.6"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
