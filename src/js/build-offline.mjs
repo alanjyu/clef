@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { basename, extname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -7,9 +7,12 @@ import { pathToFileURL } from 'node:url';
 const output = process.argv[2]
   ? pathToFileURL(resolve(process.argv[2]) + '/')
   : new URL('../../docs/', import.meta.url);
+// Publish a stable absolute sharing URL without adding the preview to offline downloads.
+const previewName = 'clef-preview.png';
+await copyFile(new URL('../img/social/clef-preview.png', import.meta.url), new URL(previewName, output));
 const files = await readdir(output, { recursive: true });
 const candidates = files.map(file => file.replaceAll('\\', '/'))
-  .filter(file => /\.(?:js|css|webmanifest|png|ico|svg|jpg|jpeg|webp|mp3)$/.test(file) && !/(?:^|\/)sw\.js$/.test(file));
+  .filter(file => file !== previewName && /\.(?:js|css|webmanifest|png|ico|svg|jpg|jpeg|webp|mp3)$/.test(file) && !/(?:^|\/)sw\.js$/.test(file));
 const assets = new Set(['index.html']);
 const fonts = new Set();
 const queue = ['index.html'];

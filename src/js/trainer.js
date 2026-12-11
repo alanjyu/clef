@@ -18,15 +18,16 @@ const SCORE_INSET = 180;
 const CLEF_X = 24;
 const CLEF_DIVIDER_X = 116;
 const SETTING_VALUES = { theme: ['light', 'dark'], clef: ['mixed', 'treble', 'bass'], keys: ['off', '5', '10'], sound: ['off', 'on'], chords: ['off', 'on'], history: ['single', 'scrolling'], ghosts: ['off', 'on'] };
+// Append the fragment after Parcel resolves each SVG asset URL.
 const NOTATION = {
-  treble: new URL('../img/clef/treble.svg#glyph', import.meta.url).href,
-  bass: new URL('../img/clef/bass.svg#glyph', import.meta.url).href,
-  notehead: new URL('../img/clef/notehead.svg#glyph', import.meta.url).href,
-  sharp: new URL('../img/clef/sharp.svg#glyph', import.meta.url).href,
-  flat: new URL('../img/clef/flat.svg#glyph', import.meta.url).href,
-  natural: new URL('../img/clef/natural.svg#glyph', import.meta.url).href,
-  stem: new URL('../img/clef/stem.svg#glyph', import.meta.url).href,
-  ledger: new URL('../img/clef/ledger-line.svg#glyph', import.meta.url).href
+  treble: new URL('../img/clef/treble.svg', import.meta.url).href + '#glyph',
+  bass: new URL('../img/clef/bass.svg', import.meta.url).href + '#glyph',
+  notehead: new URL('../img/clef/notehead.svg', import.meta.url).href + '#glyph',
+  sharp: new URL('../img/clef/sharp.svg', import.meta.url).href + '#glyph',
+  flat: new URL('../img/clef/flat.svg', import.meta.url).href + '#glyph',
+  natural: new URL('../img/clef/natural.svg', import.meta.url).href + '#glyph',
+  stem: new URL('../img/clef/stem.svg', import.meta.url).href + '#glyph',
+  ledger: new URL('../img/clef/ledger-line.svg', import.meta.url).href + '#glyph'
 };
 const ACCIDENTAL_SYMBOLS = {
   0: `<use href="${NOTATION.natural}" x="-14" y="-28" width="28" height="56"/>`,
