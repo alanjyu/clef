@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="#39372e"><title>Clef</title><rect width="64" height="64" rx="13.5" fill="#f5f0e5"/>
+  
+  <path d="M8 20H56M8 27H56M8 34H56M8 41H56M8 48H56" stroke="currentColor" stroke-width="1.5" opacity="0.6" />
+  <path d="M32.9 39.2V14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+  <ellipse cx="28" cy="41" rx="5.2" ry="3.5" transform="rotate(-20 28 41)" fill="currentColor" />
+</svg>

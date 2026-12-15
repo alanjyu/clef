@@ -1,7 +1,7 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/decorations" as decor;
 
-.clef-piano {
+.piano {
   --music-rest-height: clamp(10px, 1.5svh, 16px);
   --piano-block-space: #{$gap-medium};
   --piano-wood-face: #{rgba(#eee1c9, 0.9)};
@@ -70,21 +70,21 @@
   }
 }
 
-.clef-panel-stage {
+.panel-stage {
   flex: 1 0 auto;
   min-height: 0;
 }
 
-.clef-menu-slot {
+.menu-slot {
   flex: 0 0 auto;
   min-height: 0;
 
   &.is-transitioning {
     overflow: clip;
 
-    > .clef-settings,
-    > .clef-progress,
-    > .clef-install {
+    > .settings,
+    > .progress,
+    > .install {
       position: absolute;
       top: 0;
       left: 0;

@@ -3,7 +3,7 @@
 
 @use "buttons";
 
-.clef-deck {
+.deck {
   width: 100%;
   min-width: 0;
   flex-direction: row;
@@ -18,7 +18,7 @@
   scrollbar-color: #c3a47f66 transparent;
   color: var(--piano-wood-label);
 
-  .clef-key-button {
+  .key-button {
     gap: 3px;
     font-size: 18px;
 
@@ -36,13 +36,13 @@
   }
 
   :focus-visible,
-  .clef-deck-toggle:has(input:focus-visible) {
+  .deck-toggle:has(input:focus-visible) {
     outline: 2px solid var(--piano-wood-focus);
     outline-offset: 2px;
   }
 
   button,
-  .clef-deck-toggle {
+  .deck-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -64,16 +64,16 @@
     pointer-events: none;
   }
 
-  .clef-mode-button.is-changing {
+  .mode-button.is-changing {
     animation: clef-control-activate $animation-time ease;
   }
 
-  .clef-deck-button {
+  .deck-button {
     margin-left: auto;
   }
 }
 
-.clef-deck-toggle {
+.deck-toggle {
   input {
     position: absolute;
     inset: 0;
@@ -84,7 +84,7 @@
   }
 }
 
-.clef-settings-bar {
+.settings-bar {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -93,20 +93,20 @@
   padding-bottom: 16px;
 }
 
-.clef-menu-actions {
+.menu-actions {
   flex: 0 0 auto;
   flex-direction: row;
   gap: inherit;
   margin-left: auto;
 }
 
-.clef-settings-bar :is(button, .clef-back-button) {
+.settings-bar button {
   @include buttons.control-button;
   padding: 0 14px;
   font-size: 13px;
 }
 
-.clef-settings-bar :is(button, .clef-back-button) {
+.settings-bar button {
   @include buttons.piano-button;
   flex: 0 0 44px;
   width: 44px;
@@ -144,7 +144,7 @@
   &:focus-visible,
   &[aria-pressed="true"],
   &[aria-expanded="true"],
-  &.clef-hear-button.is-playing {
+  &.hear-button.is-playing {
     color: var(--highlight-text-color);
 
     &::after {
@@ -165,12 +165,12 @@
 
 }
 
-.clef-settings {
+.settings {
   transform-origin: top center;
   padding-bottom: $gap-medium;
 }
 
-.clef-settings .clef-deck {
+.settings .deck {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   align-items: stretch;
@@ -181,7 +181,7 @@
 
 }
 
-.clef-setting {
+.setting {
   min-inline-size: 0;
   margin: 0;
   padding: 4px 0 8px;
@@ -195,7 +195,7 @@
   }
 }
 
-.clef-setting-options {
+.setting-options {
   @include buttons.piano-button(false);
   --option-count: 2;
   --option-index: 0;
@@ -222,7 +222,7 @@
   }
 }
 
-.clef-settings .clef-setting-options button {
+.settings .setting-options button {
     flex: 1 1 0;
     width: auto;
     min-width: 0;
@@ -249,7 +249,7 @@
     &:focus-visible { outline-offset: -3px; }
 }
 
-.clef-piano .clef-install {
+.piano .install {
   color: var(--piano-wood-label);
   padding: 8px 4px $gap-medium;
   line-height: 1.4;
@@ -262,7 +262,7 @@
   }
 }
 
-.clef-install-heading {
+.install-heading {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -271,14 +271,14 @@
   h3 { font-size: 14px; }
 }
 
-.clef-settings-bar :is(button, .clef-back-button):focus-visible,
-.clef-install button:focus-visible {
+.settings-bar button:focus-visible,
+.install button:focus-visible {
   outline: 2px solid var(--piano-wood-focus);
   outline-offset: 2px;
 }
 
-.clef-piano [hidden],
-.clef-feedback[hidden] {
+.piano [hidden],
+.feedback[hidden] {
   display: none !important;
 }
 
@@ -292,7 +292,7 @@
   }
 }
 
-.clef-mode-button {
+.mode-button {
   svg {
     width: 28px;
     height: 30px;
@@ -300,7 +300,7 @@
   }
 }
 
-.clef-control-hint {
+.control-hint {
   position: fixed;
   z-index: 20;
   width: max-content;

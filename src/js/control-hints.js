@@ -6,7 +6,7 @@ export default class ControlHints {
     this.dismissed = false;
     this.timer = null;
     this.hint = document.createElement('div');
-    this.hint.className = 'clef-control-hint';
+    this.hint.className = 'control-hint';
     this.hint.setAttribute('aria-hidden', 'true');
     this.hint.hidden = true;
     document.body.append(this.hint);

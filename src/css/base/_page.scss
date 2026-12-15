@@ -1,11 +1,11 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/breakpoints" as breakpoint;
 
-html:has(.clef-page) {
+html:has(.page) {
   scrollbar-gutter: stable;
 }
 
-.clef-page {
+.page {
   --clef-top-space: calc(#{$gap-small} + env(safe-area-inset-top, 0px));
   --clef-paper: #f7f6f2;
   --clef-card: #fefdf9;
@@ -69,7 +69,7 @@ html:has(.clef-page) {
 
   button,
   select,
-  .clef-deck-toggle {
+  .deck-toggle {
     touch-action: manipulation;
   }
 

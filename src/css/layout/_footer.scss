@@ -1,0 +1,31 @@
+@use "../abstracts/variables" as *;
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: var(--clef-footer-height);
+  margin-top: var(--clef-footer-gap);
+  padding-inline: $gap-small;
+  color: var(--clef-muted);
+  font-size: $description-font-size - 2px;
+  line-height: 1.5;
+  text-align: center;
+
+  small {
+    font-size: inherit;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition: color $animation-time ease, text-decoration-color $animation-time ease;
+
+    &:hover {
+      color: var(--clef-ink);
+      text-decoration-color: currentColor;
+    }
+  }
+}

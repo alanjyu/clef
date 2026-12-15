@@ -1,0 +1,27 @@
+@use "../abstracts/variables" as *;
+
+.brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: center;
+  gap: $gap-tiny;
+  height: var(--clef-brand-height);
+  flex: 0 0 auto;
+  margin-bottom: var(--clef-brand-gap);
+  color: var(--clef-ink);
+  user-select: none;
+
+  &__mark {
+    width: var(--clef-brand-height);
+    height: var(--clef-brand-height);
+    flex: 0 0 auto;
+  }
+
+  &__name {
+    font-size: $nav-font-size;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1;
+  }
+}

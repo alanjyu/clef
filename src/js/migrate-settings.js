@@ -1,6 +1,4 @@
-import { applyTheme } from './theme.js';
-
-// The old origin can pass its saved theme and best streak once in the fragment.
+// The old origin can pass its saved best streak once in the fragment.
 // Fragments stay in the browser; this data is never sent to either web server.
 export function restoreMigratedSettings() {
   const fragment = new URLSearchParams(location.hash.slice(1));
@@ -8,9 +6,6 @@ export function restoreMigratedSettings() {
   if (!migrated) return;
   try {
     const settings = JSON.parse(migrated);
-    if (['light', 'dark'].includes(settings.theme) && !['light', 'dark'].includes(localStorage.getItem('theme'))) {
-      applyTheme(settings.theme);
-    }
     const best = Number(settings.best);
     const saved = Number(localStorage.getItem('clef-best-streak')) || 0;
     if (Number.isSafeInteger(best) && best > 0 && best > saved) {

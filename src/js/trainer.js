@@ -1,13 +1,15 @@
 import { ANSWER_PITCHES, KEYBOARD_ANSWERS, MIDDLE_C_STEPS, NOTE_STEPS, createDeck, describePosition, ghostNoteForAnswer, isCorrectAnswer, layoutNoteHistory, ledgerSteps, noteForAnswer, staffY } from './notes.js';
 import Piano from './piano.js';
+import PracticeBackground from './background.js';
 import ControlHints from './control-hints.js';
-import { applyTheme } from './theme.js';
 import { KEY_SIGNATURES, signatureAccidental } from './notes.js';
 
 const BEST_KEY = 'clef-best-streak';
-const ADVANCE_DELAY = 450;
+const CORRECT_ADVANCE_DELAY = 150;
+const REVEAL_ADVANCE_DELAY = 450;
 const CHALLENGE_LENGTH = 10;
 const MAX_WRONG_ATTEMPTS = 3;
+const GHOST_HINT_ATTEMPT = 2;
 const PREVIEW_COUNT = 12;
 // Keep the outer ledger lines and accidentals inside each staff's row.
 const STAFF_TOP = staffY(NOTE_STEPS.max) - 48;
@@ -17,7 +19,7 @@ const SCORE_END_SPACE = 12;
 const SCORE_INSET = 180;
 const CLEF_X = 24;
 const CLEF_DIVIDER_X = 116;
-const SETTING_VALUES = { theme: ['light', 'dark'], clef: ['mixed', 'treble', 'bass'], keys: ['off', '5', '10'], sound: ['off', 'on'], chords: ['off', 'on'], history: ['single', 'scrolling'], ghosts: ['off', 'on'] };
+const SETTING_VALUES = { clef: ['mixed', 'treble', 'bass'], keys: ['off', '5', '10'], chords: ['off', 'on'] };
 // Append the fragment after Parcel resolves each SVG asset URL.
 const NOTATION = {
   treble: new URL('../img/clef/treble.svg', import.meta.url).href + '#glyph',
@@ -59,9 +61,6 @@ export default class Trainer {
     this.hearControl = this.find('[data-hear]');
     this.includeChords = this.find('[data-include-chords]');
     this.keyPractice = this.find('[data-key-practice]');
-    this.sound = this.find('[data-sound]');
-    this.showHistory = this.find('[data-show-history]');
-    this.showGhosts = this.find('[data-show-ghosts]');
     this.challenge = this.find('[data-challenge]');
     this.challengeResult = this.find('[data-challenge-result]');
     this.statistics = this.find('[data-statistics]');
@@ -73,12 +72,13 @@ export default class Trainer {
     this.advanceTimer = null;
     this.resizeFrame = null;
     this.piano = new Piano(playing => this.hearControl.classList.toggle('is-playing', playing));
-    this.controlHints = new ControlHints(this.find('.clef-piano'));
+    this.controlHints = new ControlHints(this.find('.piano'));
+    this.background = new PracticeBackground(document.querySelector('.background'));
     this.best = this.readBest();
     this.practicePanel = null;
     const installHelp = document.querySelector('[data-install-help]');
     this.find('[data-panel-slot]').append(installHelp);
-    this.settingBars = [...element.querySelectorAll('.clef-setting-options')];
+    this.settingBars = [...element.querySelectorAll('.setting-options')];
     this.settingBars.forEach(bar => {
       bar.style.setProperty('--option-count', bar.querySelectorAll('[data-setting]').length);
     });
@@ -87,13 +87,6 @@ export default class Trainer {
   }
 
   bindEvents() {
-    this.find('[data-go-back]').addEventListener('click', event => {
-      if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (window.history.length > 1) {
-        event.preventDefault();
-        window.history.back();
-      }
-    });
     this.element.querySelectorAll('[data-setting]').forEach(button => {
       button.addEventListener('click', () => this.setSetting(button.dataset.setting, button.value));
       button.addEventListener('pointerenter', event => {
@@ -148,6 +141,7 @@ export default class Trainer {
       window.cancelAnimationFrame(this.resizeFrame);
       this.resizeFrame = null;
       this.controlHints.hide();
+      this.background.clear();
       this.piano.close().catch(() => {});
     });
     window.addEventListener('resize', () => {
@@ -168,7 +162,7 @@ export default class Trainer {
   }
 
   settingValues() {
-    return { theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', clef: this.clefControl.value, keys: this.keyPractice.value, sound: this.sound.checked ? 'on' : 'off', chords: this.includeChords.checked ? 'on' : 'off', history: this.showHistory.checked ? 'scrolling' : 'single', ghosts: this.showGhosts.checked ? 'on' : 'off' };
+    return { clef: this.clefControl.value, keys: this.keyPractice.value, chords: this.includeChords.checked ? 'on' : 'off' };
   }
 
   syncSettings() {
@@ -188,19 +182,11 @@ export default class Trainer {
 
   setSetting(setting, value) {
     if (!SETTING_VALUES[setting]?.includes(value) || this.settingValues()[setting] === value) return;
-    if (setting === 'theme') applyTheme(value);
     if (setting === 'clef') this.clefControl.value = value;
     if (setting === 'keys') this.keyPractice.value = value;
-    if (setting === 'sound') { this.sound.checked = value === 'on'; if (!this.sound.checked) this.piano.cancel(); }
     if (setting === 'chords') this.includeChords.checked = value === 'on';
-    if (setting === 'history') this.showHistory.checked = value === 'scrolling';
-    if (setting === 'ghosts') {
-      this.showGhosts.checked = value === 'on';
-      if (!this.showGhosts.checked) this.ghostNote = null;
-    }
     this.syncSettings();
     if (['clef', 'keys', 'chords'].includes(setting)) this.startSession();
-    else if (['history', 'ghosts'].includes(setting)) this.drawNote();
   }
 
   setInstallHelp(open) {
@@ -208,14 +194,14 @@ export default class Trainer {
   }
 
   async slidePanel(slot, previous, next) {
-    const instrument = this.find('.clef-instrument');
-    if (next && !instrument.classList.contains('clef-instrument--panel-open')) {
+    const instrument = this.find('.instrument');
+    if (next && !instrument.classList.contains('instrument--panel-open')) {
       // Keep the sheet and toolbar anchored while the piano grows for a menu.
-      instrument.style.setProperty('--clef-sheet-height', `${this.find('.clef-staff').getBoundingClientRect().height}px`);
-      const pianoTop = this.find('.clef-piano').getBoundingClientRect().top;
-      const toolbarTop = this.find('.clef-settings-bar').getBoundingClientRect().top;
+      instrument.style.setProperty('--clef-sheet-height', `${this.find('.staff').getBoundingClientRect().height}px`);
+      const pianoTop = this.find('.piano').getBoundingClientRect().top;
+      const toolbarTop = this.find('.settings-bar').getBoundingClientRect().top;
       instrument.style.setProperty('--clef-toolbar-offset', `${toolbarTop - pianoTop}px`);
-      instrument.classList.add('clef-instrument--panel-open');
+      instrument.classList.add('instrument--panel-open');
     }
     const oldHeight = slot.getBoundingClientRect().height;
     const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof slot.animate === 'function';
@@ -256,7 +242,7 @@ export default class Trainer {
       slot.style.removeProperty('height');
       animations.forEach(animation => animation.cancel());
       if (!next) {
-        instrument.classList.remove('clef-instrument--panel-open');
+        instrument.classList.remove('instrument--panel-open');
         instrument.style.removeProperty('--clef-sheet-height');
         instrument.style.removeProperty('--clef-toolbar-offset');
       }
@@ -298,7 +284,7 @@ export default class Trainer {
     if (this.settingsOpen) this.syncSettings();
 
     try {
-      this.find('.clef-answers').inert = open;
+      this.find('.answers').inert = open;
       await this.slidePanel(this.find('[data-panel-slot]'), panels[previous]?.menu, panels[panel]?.menu);
     } finally {
       this.panelTransition = false;
@@ -322,6 +308,7 @@ export default class Trainer {
   }
 
   startSession(focus = false) {
+    this.background.clear();
     this.piano.cancel();
     window.clearTimeout(this.advanceTimer);
     this.advanceTimer = null;
@@ -402,7 +389,7 @@ export default class Trainer {
     this.find('[data-feedback-row]').removeAttribute('data-state');
     this.find('[data-hear]').setAttribute('aria-label', `Hear the current ${chord ? 'chord' : 'note'}`);
     this.controlHints.refresh();
-    this.find('.clef-answers').setAttribute('aria-label', chord ? 'Choose all the notes in the chord' : 'Choose the piano key that matches the note');
+    this.find('.answers').setAttribute('aria-label', chord ? 'Choose all the notes in the chord' : 'Choose the piano key that matches the note');
     this.answers.forEach(button => {
       button.disabled = false;
       button.classList.remove('is-correct', 'is-wrong');
@@ -436,7 +423,7 @@ export default class Trainer {
         symbol = `<g data-accidental="${note.accidental}" transform="translate(${x - 40 - column * 28} ${y})">${ACCIDENTAL_SYMBOLS[note.accidental]}</g>`;
       }
       const matched = showMatches && this.matchedPitches.has(note.pitchClass);
-      return `<g data-note-pitch="${note.pitchClass}" data-step="${note.step}" data-accidental="${note.accidental}"${matched ? ' class="clef-staff__matched"' : ''}>${symbol}<use data-notehead href="${NOTATION.notehead}" x="${x - 17}" y="${y - 14}" width="34" height="28"/></g>`;
+      return `<g data-note-pitch="${note.pitchClass}" data-step="${note.step}" data-accidental="${note.accidental}"${matched ? ' class="staff__matched"' : ''}>${symbol}<use data-notehead href="${NOTATION.notehead}" x="${x - 17}" y="${y - 14}" width="34" height="28"/></g>`;
     }).join('');
     return `${ledgers}<g transform="translate(${stemX - 1} ${stemTop}) scale(1 ${stemHeight / 64})"><use data-stem href="${NOTATION.stem}" width="2" height="64"/></g>${heads}`;
   }
@@ -444,13 +431,11 @@ export default class Trainer {
   drawNote() {
     const { clef } = this.current;
     const svg = this.find('[data-staff]');
-    const showHistory = this.showHistory.checked;
     const dual = this.mode === 'mixed';
     const clefs = dual ? ['treble', 'bass'] : [this.mode];
     const rowOffset = noteClef => dual && noteClef === 'bass' ? BASS_STAFF_OFFSET : 0;
     const height = STAFF_HEIGHT + (dual ? BASS_STAFF_OFFSET : 0);
-    this.find('.clef-staff').classList.toggle('clef-staff--history', showHistory);
-    this.find('.clef-staff').classList.toggle('clef-staff--dual', dual);
+    this.find('.staff').classList.toggle('staff--dual', dual);
     svg.style.setProperty('--staff-height-units', height);
     // Size the staves by the available sheet height. Reserve enough width for
     // the current exercise and one preview without shrinking to a long canvas.
@@ -459,13 +444,12 @@ export default class Trainer {
     const signatureCount = this.keyPractice.value === 'off' ? 0 : Math.abs(KEY_SIGNATURES[this.keyIndex].count);
     const scoreInset = Math.max(SCORE_INSET, signatureCount ? 165 + (signatureCount - 1) * 17 + 28 : 0);
     const currentX = scoreInset + (this.includeChords.checked ? 90 : 58);
-    const ghostExercise = this.showGhosts.checked && this.ghostNote
+    const ghostExercise = this.ghostNote
       ? { clef: this.ghostNote.clef, notes: [this.ghostNote], name: this.ghostNote.name }
       : null;
     const previews = ghostExercise ? [ghostExercise, ...this.previewQueue] : this.previewQueue;
-    const layout = showHistory ? layoutNoteHistory([...this.history, this.current], previews, this.includeChords.checked) : null;
-    const ghostSpacing = this.includeChords.checked ? 112 : 80;
-    const minimumWidth = currentX + Math.max(layout ? layout.spacing : 0, this.showGhosts.checked ? ghostSpacing : 0) + 22 + SCORE_END_SPACE;
+    const layout = layoutNoteHistory([...this.history, this.current], previews, this.includeChords.checked);
+    const minimumWidth = currentX + layout.spacing + 22 + SCORE_END_SPACE;
     const width = Math.max(minimumWidth, viewportWidth * height / renderedHeight);
     svg.setAttribute('viewBox', `0 ${STAFF_TOP} ${width} ${height}`);
     const clip = this.find('[data-score-clip]');
@@ -480,31 +464,29 @@ export default class Trainer {
       const steps = count > 0 ? [8, 5, 9, 6, 3, 7, 4] : [4, 7, 3, 6, 2, 5, 1];
       this.find('[data-clef-symbol]').innerHTML += clefs.map(staffClef => `<g transform="translate(0 ${rowOffset(staffClef)})">${steps.slice(0, Math.abs(count)).map((step, index) => `<g transform="translate(${165 + index * 17} ${staffY(step - (staffClef === 'bass' ? 2 : 0))})">${ACCIDENTAL_SYMBOLS[Math.sign(count)]}</g>`).join('')}</g>`).join('');
     }
-    this.find('[data-history-notes]').innerHTML = layout
-      ? layout.positions.slice(0, -1).map(position => `<g class="clef-staff__past" data-history-note data-clef="${position.note.clef}" transform="translate(0 ${rowOffset(position.note.clef)})">${this.exerciseMarkup(position.note, position.x)}</g>`).join('')
-        + `<g class="clef-staff__past" stroke="currentColor" stroke-width="1">${clefs.map(staffClef => layout.barlines.map(x => `<path d="M${x} ${80 + rowOffset(staffClef)}V${176 + rowOffset(staffClef)}"/>`).join('')).join('')}</g>`
-      : '';
+    this.find('[data-history-notes]').innerHTML = layout.positions.slice(0, -1).map(position => `<g class="staff__past" data-history-note data-clef="${position.note.clef}" transform="translate(0 ${rowOffset(position.note.clef)})">${this.exerciseMarkup(position.note, position.x)}</g>`).join('')
+        + `<g class="staff__past" stroke="currentColor" stroke-width="1">${clefs.map(staffClef => layout.barlines.map(x => `<path d="M${x} ${80 + rowOffset(staffClef)}V${176 + rowOffset(staffClef)}"/>`).join('')).join('')}</g>`;
     this.find('[data-note]').setAttribute('transform', `translate(0 ${rowOffset(clef)})`);
     this.find('[data-note]').setAttribute('data-clef', clef);
-    this.find('[data-note]').innerHTML = this.exerciseMarkup(this.current, layout?.positions.at(-1).x || currentX, true);
+    this.find('[data-note]').innerHTML = this.exerciseMarkup(this.current, layout.positions.at(-1).x, true);
     const ghost = this.find('[data-ghost-note]');
     ghost.setAttribute('transform', `translate(0 ${rowOffset(clef)})`);
     ghost.setAttribute('data-clef', clef);
     ghost.innerHTML = ghostExercise
-      ? this.exerciseMarkup(ghostExercise, layout?.previews[0].x || currentX + ghostSpacing)
+      ? this.exerciseMarkup(ghostExercise, layout.previews[0].x)
       : '';
     const preview = this.find('[data-next-note]');
     preview.removeAttribute('transform');
     preview.removeAttribute('data-clef');
-    preview.innerHTML = layout ? layout.previews.filter(position => position.note !== ghostExercise).map(position => `<g data-preview-note data-clef="${position.note.clef}" transform="translate(0 ${rowOffset(position.note.clef)})">${this.exerciseMarkup(position.note, position.x)}</g>`).join('') : '';
+    preview.innerHTML = layout.previews.filter(position => position.note !== ghostExercise).map(position => `<g data-preview-note data-clef="${position.note.clef}" transform="translate(0 ${rowOffset(position.note.clef)})">${this.exerciseMarkup(position.note, position.x)}</g>`).join('');
     const describeExercise = exercise => {
       const positions = exercise.notes.map(({ step, accidental }) => `${accidental === 1 ? 'sharp' : accidental === -1 ? 'flat' : 'natural'} note on ${describePosition(step)}`).join('; ');
       return `${exercise.clef === 'treble' ? 'Treble' : 'Bass'} clef: ${exercise.notes.length > 1 ? 'chord, ' : ''}${positions}.`;
     };
     const description = describeExercise(this.current);
     const ghostDescription = ghostExercise ? ` Last incorrect key: ${describeExercise(ghostExercise)}` : '';
-    const nextNote = showHistory && this.previewQueue.length ? ` Upcoming: ${this.previewQueue.map(describeExercise).join(' ')}` : '';
-    const pastNotes = showHistory && this.history.length
+    const nextNote = this.previewQueue.length ? ` Upcoming: ${this.previewQueue.map(describeExercise).join(' ')}` : '';
+    const pastNotes = this.history.length
       ? ` Previous notes: ${this.history.map(note => `${note.clef} ${note.name}`).join(', ')}.` : '';
     const keyDescription = this.keyPractice.value === 'off' ? '' : ` Key signature: ${KEY_SIGNATURES[this.keyIndex].name}.`;
     svg.setAttribute('aria-label', description + keyDescription + (dual ? ' Treble staff above bass staff.' : '') + ghostDescription + pastNotes + nextNote);
@@ -512,14 +494,7 @@ export default class Trainer {
   }
 
   scrollHistory(layout, width, viewportWidth, currentX) {
-    this.scoreScroll.hidden = !layout;
-    if (!layout) {
-      this.scoreState = null;
-      this.scoreTrack.classList.remove('is-animating');
-      this.scoreTrack.style.transform = 'translateX(0px)';
-      this.scoreScroll.scrollLeft = 0;
-      return;
-    }
+    this.scoreScroll.hidden = false;
     const scale = viewportWidth / width;
     const leading = currentX - layout.positions[0].x;
     const key = `${this.mode}:${width.toFixed(2)}:${scale.toFixed(5)}:${layout.spacing}:${currentX}`;
@@ -544,15 +519,18 @@ export default class Trainer {
     if (this.phase !== 'question' || !Number.isInteger(ANSWER_PITCHES[value])) return;
     const pitch = ANSWER_PITCHES[value];
     if (this.matchedPitches.has(pitch)) return;
+    const key = this.answers.find(button => ANSWER_PITCHES[button.dataset.answer] === pitch);
+    this.background.press(key);
     const hadAnswerFocus = this.answers.includes(document.activeElement);
     const isCorrect = this.current.notes.some(note => isCorrectAnswer(note, value));
-    this.ghostNote = !isCorrect && this.showGhosts.checked
-      ? ghostNoteForAnswer(this.current.notes, value, this.mode, this.keyPractice.value === 'off' ? null : KEY_SIGNATURES[this.keyIndex].count)
-      : null;
     this.attempts += 1;
     if (isCorrect) { this.matchedPitches.add(pitch); this.correct += 1; }
     else this.wrongAttempts += 1;
+    this.ghostNote = !isCorrect && this.wrongAttempts >= GHOST_HINT_ATTEMPT
+      ? ghostNoteForAnswer(this.current.notes, value, this.mode, this.keyPractice.value === 'off' ? null : KEY_SIGNATURES[this.keyIndex].count)
+      : null;
     const complete = this.matchedPitches.size === this.current.notes.length;
+    if (isCorrect) this.background.correct(complete);
     const exhausted = this.wrongAttempts === MAX_WRONG_ATTEMPTS;
     const answered = complete || exhausted;
     if (answered) {
@@ -589,12 +567,10 @@ export default class Trainer {
     // Keep focus in practice when a found note disables its piano key.
     if ((isCorrect || exhausted) && hadAnswerFocus) this.find('#practice').focus({ preventScroll: true });
     this.drawNote();
-    if (this.sound.checked) {
-      const notes = complete || this.current.notes.length === 1
-        ? this.current.notes
-        : [noteForAnswer(this.current.notes, value)];
-      this.playNote(notes);
-    }
+    const notes = complete || this.current.notes.length === 1
+      ? this.current.notes
+      : [noteForAnswer(this.current.notes, value)];
+    this.playNote(notes);
     if (answered) {
       if (this.challenge.checked && complete && this.completed + this.skipped === CHALLENGE_LENGTH) {
         this.finishChallenge();
@@ -603,7 +579,7 @@ export default class Trainer {
       this.advanceTimer = window.setTimeout(() => {
         const focus = document.activeElement === this.find('#practice');
         this.next(focus);
-      }, this.challenge.checked && complete ? 0 : ADVANCE_DELAY);
+      }, complete ? (this.challenge.checked ? 0 : CORRECT_ADVANCE_DELAY) : REVEAL_ADVANCE_DELAY);
     }
   }
 

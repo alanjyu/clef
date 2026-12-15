@@ -2,7 +2,7 @@
 @use "../abstracts/breakpoints" as breakpoint;
 @use "../abstracts/layout" as struc;
 
-.clef {
+.app {
   @include struc.container;
   margin: 0 auto;
   padding-top: var(--clef-top-space);
@@ -11,7 +11,7 @@
   padding-left: env(safe-area-inset-left, 0px);
 }
 
-.clef-skip {
+.skip {
   position: absolute;
   top: -80px;
   left: $gap-small;
@@ -24,11 +24,15 @@
   }
 }
 
-.clef-workspace {
+.workspace {
   width: 100%;
 }
 
-.clef-trainer {
+.trainer {
+  --clef-brand-height: #{$gap-medium + $gap-tiny};
+  --clef-brand-gap: #{$gap-small};
+  --clef-footer-height: #{$gap-medium};
+  --clef-footer-gap: #{$gap-tiny};
   --clef-practice-padding: #{$gap-tiny};
   --clef-feedback-height: 40px;
   color: var(--clef-ink);
@@ -43,6 +47,8 @@
   @media (orientation: landscape) and (max-height: 500px) {
     --clef-practice-padding: #{$gap-tiny};
     --clef-feedback-height: 32px;
+    --clef-brand-height: #{$gap-medium};
+    --clef-brand-gap: #{$gap-tiny};
   }
 
   [data-exercise] {
@@ -50,13 +56,13 @@
   }
 }
 
-.clef-instrument {
+.instrument {
   --piano-side-space: max(#{$gap-small}, calc((100% - 960px) / 2));
   display: grid;
   grid-template-rows: repeat(2, 1fr);
   flex: 0 0 auto;
   min-width: 0;
-  min-height: calc(100svh - var(--clef-top-space) - var(--clef-practice-padding) - var(--clef-practice-padding) - var(--clef-feedback-height) - env(safe-area-inset-bottom, 0px));
+  min-height: calc(100svh - var(--clef-top-space) - var(--clef-practice-padding) - var(--clef-practice-padding) - var(--clef-brand-height) - var(--clef-brand-gap) - var(--clef-feedback-height) - var(--clef-footer-height) - var(--clef-footer-gap) - env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   border: 1px solid var(--clef-rule);
   border-radius: $border-radius;
@@ -75,7 +81,7 @@
   &--panel-open {
     grid-template-rows: var(--clef-sheet-height) auto;
 
-    .clef-piano {
+    .piano {
       justify-content: flex-start;
       padding-top: var(--clef-toolbar-offset);
     }
@@ -83,7 +89,7 @@
 
 }
 
-.clef-feedback {
+.feedback {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
@@ -104,13 +110,13 @@
   }
 }
 
-.clef-noscript {
+.noscript {
   padding: $gap-medium;
   text-align: center;
   color: var(--clef-ink);
 }
 
-.clef-install {
+.install {
   padding: 12px 4px 20px;
   color: var(--clef-muted);
   font-size: 13px;

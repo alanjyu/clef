@@ -16,7 +16,7 @@ $key-columns: (
   "B": 13
 );
 
-.clef-answers {
+.answers {
   --clef-key-height: 26svh;
   display: grid;
   grid-template-columns: repeat(14, minmax(0, 1fr));
@@ -170,7 +170,7 @@ $key-columns: (
     }
   }
 
-  button.clef-answer--black {
+  button.answer--black {
     --key-top: #3c4240;
     --key-face: #171c1a;
     --key-edge: #343c37;

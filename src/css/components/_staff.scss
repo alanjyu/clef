@@ -1,6 +1,6 @@
 @use "../abstracts/variables" as *;
 
-.clef-key-status {
+.key-status {
   position: absolute;
   top: 8px;
   left: var(--piano-side-space);
@@ -14,7 +14,7 @@
   &:empty { display: none; }
 }
 
-.clef-staff {
+.staff {
   --staff-paper: #faf8f1;
   --staff-paper-shade: #f2eee4;
   --staff-ink: #2f2b24;
@@ -89,7 +89,7 @@
     transform-box: view-box;
 
     &.is-animating {
-      transition: transform ($animation-time * 3) cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform $animation-time cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 

@@ -2,13 +2,13 @@
 @use "../abstracts/decorations" as decor;
 @use "buttons";
 
-.clef-challenge-progress {
+.challenge-progress {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.clef-challenge-result {
+.challenge-result {
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -58,13 +58,13 @@
   }
 }
 
-.clef-progress {
+.progress {
   --stats-muted: color-mix(in srgb, currentColor 78%, transparent);
   padding: 4px 0 $gap-medium;
   color: var(--piano-wood-label);
 }
 
-.clef-stats {
+.stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
   gap: $gap-medium;
